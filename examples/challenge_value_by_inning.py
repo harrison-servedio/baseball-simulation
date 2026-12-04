@@ -237,7 +237,7 @@ x = by_inning['inning']      # the game ends at INNINGS + 1
 for n in range(1, CHALLENGES + 1):
     y = by_inning[f'challenge_{n}']
     color = SERIES[(n - 1) % len(SERIES)]
-    label = 'Your last challenge' if n == 1 else f'Challenge {n} (a spare)'
+    label = 'Your last challenge' if n == 1 else f'Challenge {n}'
     ax.plot(x, y, color=color, linewidth=2, solid_capstyle='round', label=label)
     # Mark and label the value at the first pitch.
     ax.plot(x.iloc[0], y.iloc[0], 'o', color=color, markersize=8,
@@ -263,8 +263,8 @@ if CHALLENGES > 1:
 fig.suptitle('An ABS challenge is worth less as the game goes on', x=0.065, y=0.965, ha='left',
              color=INK, fontsize=14, fontweight='bold')
 ax.set_title(f'Runs a challenge is expected to gain before the game ends, for a team that '
-             f'challenges {CHALLENGE_RATE:.0%} of close calls\nat random. League-average visiting '
-             f'team, {CLOSE_CALL_RATE:.0%} of called pitches are close, a winning challenge is kept.',
+             f'challenges {CHALLENGE_RATE:.0%} of close calls\nwith an accuracy of {OVERTURN_PROBABILITY:.0%}. League-average visiting '
+             f'team, {CLOSE_CALL_RATE:.0%} of called pitches are close.',
              loc='left', color=INK_SECONDARY, fontsize=10, pad=14)
 fig.subplots_adjust(left=0.07, right=0.97, top=0.80, bottom=0.11)
 
